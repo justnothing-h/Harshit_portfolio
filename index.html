@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harshit Choudhary — Software Engineer &amp; Digital Builder</title>
+  <meta name="description" content="Interactive pixel-retro portfolio of Harshit Choudhary — B.Tech CSE student, Full-Stack &amp; Java/TypeScript developer, and Visual Designer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle CRT scanline overlay (toggleable) -->
+  <div class="crt-overlay" id="crtOverlay" aria-hidden="true"></div>
+
+  <!-- Top Navigation HUD -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Harshit Choudhary Home">
+        <span class="brand-pixel" aria-hidden="true">HC</span>
+        <span class="brand-text">HARSHIT<span class="brand-dot">.DEV</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#room" class="nav-link active">Room</a>
+        <a href="#work" class="nav-link">Projects</a>
+        <a href="#playground" class="nav-link">Playground</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="hud-btn" id="soundToggle" aria-pressed="false" title="Toggle 8-bit UI sounds">
+          <span class="hud-icon" aria-hidden="true">♪</span>
+          <span class="hud-label">SFX: OFF</span>
+        </button>
+        <button type="button" class="hud-btn" id="crtToggle" aria-pressed="true" title="Toggle CRT scanlines">
+          <span class="hud-icon" aria-hidden="true">▣</span>
+          <span class="hud-label">CRT</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#room" class="mobile-nav-link">01. Pixel Room</a>
+      <a href="#work" class="mobile-nav-link">02. Projects</a>
+      <a href="#playground" class="mobile-nav-link">03. Playground &amp; Arcade</a>
+      <a href="#about" class="mobile-nav-link">04. About &amp; Experience</a>
+      <a href="#contact" class="mobile-nav-link">05. Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO + INTERACTIVE PIXEL ROOM -->
+    <section class="hero-section" id="room">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>OPEN FOR INTERNSHIPS &amp; COLLABS &bull; INDORE, IN</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I&rsquo;m <span class="accent-blue">Harshit</span>.<br />
+            I engineer <span class="accent-mint">web systems</span> &amp; <span class="accent-amber">pixel craft</span>.
+          </h1>
+
+          <p class="hero-subtitle">
+            B.Tech CSE undergraduate (2024&ndash;2028) building scalable TypeScript/React interfaces,
+            Java/JDBC backends, and clean digital products. Former Visual Designer at
+            <strong>E-Cell, IIT Bombay</strong> &amp; Web Intern at <strong>Vicharanashala (IIT Ropar)</strong>.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#work" class="pixel-btn pixel-btn-primary">Explore Projects &darr;</a>
+            <a href="#playground" class="pixel-btn pixel-btn-secondary">Play Mini-Game &rarr;</a>
+          </div>
+
+          <div class="hero-hints">
+            <span class="hint-tag">TIP:</span>
+            <span>Click the glowing <strong>blue screens</strong>, <strong>arcade</strong>, or <strong>trophy shelf</strong> in the room to inspect!</span>
+          </div>
+        </div>
+
+        <!-- Interactive Pixel Room Window -->
+        <div class="room-window pixel-frame">
+          <div class="window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="window-title">HARSHIT_ROOM_v2.6.exe</span>
+            <button type="button" class="window-action" id="lampToggle" title="Toggle room desk lamp">
+              LAMP: ON
+            </button>
+          </div>
+
+          <div class="room-stage" id="roomStage">
+            <canvas id="pixelRoomCanvas" width="480" height="340" aria-label="Interactive pixel art developer workspace"></canvas>
+
+            <!-- Interactive Accessible Hotspots positioned over the pixel canvas -->
+            <button type="button" class="room-hotspot hs-monitor-left" data-action="project" data-project="bharatqr" aria-label="Inspect BharatQR on left blue screen">
+              <span class="hotspot-ping"></span>
+              <span class="hotspot-tooltip">SCREEN 01: BharatQR</span>
+            </button>
+
+            <button type="button" class="room-hotspot hs-monitor-right" data-action="project" data-project="flight" aria-label="Inspect Flight Management System on right blue screen">
+              <span class="hotspot-ping"></span>
+              <span class="hotspot-tooltip">SCREEN 02: Flight RDBMS</span>
+            </button>
+
+            <button type="button" class="room-hotspot hs-arcade" data-action="scroll" data-target="#playground" aria-label="Jump to playable mini-game arcade">
+              <span class="hotspot-ping"></span>
+              <span class="hotspot-tooltip">ARCADE: Play Bug Blaster</span>
+            </button>
+
+            <button type="button" class="room-hotspot hs-trophy" data-action="scroll" data-target="#achievements" aria-label="Jump to achievements and certifications">
+              <span class="hotspot-ping"></span>
+              <span class="hotspot-tooltip">TROPHIES: NEC &amp; Hackathon Finalist</span>
+            </button>
+
+            <button type="button" class="room-hotspot hs-avatar" data-action="dialog" aria-label="Say hello to pixel Harshit">
+              <span class="hotspot-tooltip">HARSHIT.exe: Click to say hi!</span>
+            </button>
+
+            <div class="room-dialogue" id="roomDialogue" role="status" aria-live="polite" hidden>
+              <span class="dialogue-speaker">HARSHIT:</span>
+              <span class="dialogue-text" id="dialogueText"></span>
+            </div>
+          </div>
+
+          <div class="room-statusbar">
+            <span>CLICK SCREENS TO INSPECT</span>
+            <span id="roomCoords">X:000 Y:000</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats Strip -->
+      <div class="container metrics-strip">
+        <div class="metric-card">
+          <span class="metric-val">25%</span>
+          <span class="metric-label">Code Redundancy Cut (IIT Ropar)</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-val">100%</span>
+          <span class="metric-label">Milestone Delivery (E-Cell IITB)</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-val">1,000+</span>
+          <span class="metric-label">RDBMS Records Managed</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-val">2x</span>
+          <span class="metric-label">National Finalist (NEC &amp; IIH)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK / PROJECTS -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">01 // SELECTED WORK</p>
+            <h2 class="section-title">Featured Projects &amp; Case Studies</h2>
+          </div>
+          <div class="filter-group" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack</button>
+            <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false">Java &amp; Systems</button>
+            <button type="button" class="filter-btn" data-filter="design" role="tab" aria-selected="false">Architecture &amp; Design</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 1: BharatQR -->
+          <article class="project-card pixel-frame" data-category="fullstack" data-project-id="bharatqr">
+            <div class="project-screen screen-blue">
+              <div class="screen-chrome">
+                <span>BHARAT_QR.tsx</span>
+                <span>[LIVE SIM]</span>
+              </div>
+              <div class="screen-art art-qr" aria-hidden="true">
+                <div class="qr-mock">
+                  <div class="qr-grid-mini"></div>
+                  <div class="qr-bars">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+                <span class="screen-badge">IDENTITY + PAY</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="tag tag-blue">Full-Stack</span>
+                <span class="project-year">2025&ndash;2026</span>
+              </div>
+              <h3 class="project-title">BharatQR: Unified Digital Identity &amp; Payments</h3>
+              <p class="project-desc">
+                Full-stack prototype utilizing Aadhar-inspired data structures to give citizens secure access
+                to health and utility records alongside a type-safe QR payment simulation interface.
+              </p>
+              <ul class="tech-list">
+                <li>TypeScript</li>
+                <li>React</li>
+                <li>Node.js</li>
+                <li>Firebase</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="pixel-btn pixel-btn-sm open-case-btn" data-project="bharatqr">
+                  View Case Study
+                </button>
+                <a href="https://github.com/justnothing-h" target="_blank" rel="noopener noreferrer" class="ext-link">
+                  GitHub &nearr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Flight Management System -->
+          <article class="project-card pixel-frame" data-category="systems" data-project-id="flight">
+            <div class="project-screen screen-indigo">
+              <div class="screen-chrome">
+                <span>FLIGHT_RDBMS.java</span>
+                <span>[JDBC/SQL]</span>
+              </div>
+              <div class="screen-art art-flight" aria-hidden="true">
+                <div class="flight-radar">
+                  <div class="radar-plane">&#9992;</div>
+                  <div class="radar-track"></div>
+                </div>
+                <span class="screen-badge">1,000+ RECORDS</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="tag tag-amber">Systems &amp; DB</span>
+                <span class="project-year">2025</span>
+              </div>
+              <h3 class="project-title">Flight Management System</h3>
+              <p class="project-desc">
+                Robust relational database system managing complex flight schedules and passenger manifests for
+                1,000+ simulated records with automated JDBC CRUD operations for real-time booking and cancellations.
+              </p>
+              <ul class="tech-list">
+                <li>Java</li>
+                <li>JDBC</li>
+                <li>MySQL</li>
+                <li>OOP</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="pixel-btn pixel-btn-sm open-case-btn" data-project="flight">
+                  View Case Study
+                </button>
+                <a href="https://github.com/justnothing-h" target="_blank" rel="noopener noreferrer" class="ext-link">
+                  GitHub &nearr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Vicharanashala Web Architecture -->
+          <article class="project-card pixel-frame" data-category="design fullstack" data-project-id="vicharanashala">
+            <div class="project-screen screen-mint">
+              <div class="screen-chrome">
+                <span>META_ARCH.ts</span>
+                <span>[IIT ROPAR]</span>
+              </div>
+              <div class="screen-art art-arch" aria-hidden="true">
+                <div class="node-graph">
+                  <span class="node">FN()</span>
+                  <span class="link"></span>
+                  <span class="node">UI</span>
+                  <span class="link"></span>
+                  <span class="node">-25%</span>
+                </div>
+                <span class="screen-badge">FUNCTIONAL UI</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="tag tag-mint">Architecture</span>
+                <span class="project-year">Mar 2026&ndash;Present</span>
+              </div>
+              <h3 class="project-title">Modular Web Component Engine (IIT Ropar)</h3>
+              <p class="project-desc">
+                Engineered scalable web components in TypeScript &amp; JavaScript using Meta Programming and
+                Functional Architecture principles, cutting code redundancy by 25%.
+              </p>
+              <ul class="tech-list">
+                <li>TypeScript</li>
+                <li>JavaScript</li>
+                <li>Meta Programming</li>
+                <li>Perf Tuning</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="pixel-btn pixel-btn-sm open-case-btn" data-project="vicharanashala">
+                  View Case Study
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: E-Cell IIT Bombay NEC 2025 -->
+          <article class="project-card pixel-frame" data-category="design" data-project-id="ecell">
+            <div class="project-screen screen-purple">
+              <div class="screen-chrome">
+                <span>NEC_2025.fig</span>
+                <span>[IIT BOMBAY]</span>
+              </div>
+              <div class="screen-art art-ecell" aria-hidden="true">
+                <div class="nec-badge">
+                  <span>NEC</span>
+                  <strong>2025</strong>
+                </div>
+                <span class="screen-badge">FINALIST</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="tag tag-purple">Design &amp; Ops</span>
+                <span class="project-year">Dec 2025</span>
+              </div>
+              <h3 class="project-title">E-Cell, IIT Bombay &mdash; NEC 2025 Visual System</h3>
+              <p class="project-desc">
+                Founded and led a cross-functional team of designers and managers for NEC 2025, establishing
+                structured project management workflows with 100% milestone delivery.
+              </p>
+              <ul class="tech-list">
+                <li>Visual Design</li>
+                <li>Team Lead</li>
+                <li>Workflow Ops</li>
+                <li>Branding</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="pixel-btn pixel-btn-sm open-case-btn" data-project="ecell">
+                  View Case Study
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYGROUND & MINI-GAME (Twan-inspired Interactive Lab) -->
+    <section class="section section-alt" id="playground">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">02 // PLAYGROUND &amp; EXPERIMENTS</p>
+            <h2 class="section-title">Arcade Mini-Game &amp; Interactive Lab</h2>
+          </div>
+          <p class="section-note">Play the built-in 8-bit game or explore live browser experiments.</p>
+        </div>
+
+        <div class="playground-grid">
+          <!-- Left: Playable Retro Mini-Game -->
+          <div class="arcade-cabinet pixel-frame">
+            <div class="window-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="window-title">BUG_BLASTER_8BIT.rom</span>
+              <span class="score-pill">HI: <strong id="highScore">000</strong></span>
+            </div>
+
+            <div class="arcade-screen-wrap">
+              <canvas id="gameCanvas" width="440" height="280" aria-label="Bug Blaster retro mini-game"></canvas>
+              <div class="game-overlay" id="gameOverlay">
+                <p class="game-over-title" id="gameOverlayTitle">READY TO DEBUG?</p>
+                <p class="game-over-sub" id="gameOverlaySub">Catch clean commits (blue) &amp; dodge bugs (red)!</p>
+                <button type="button" class="pixel-btn pixel-btn-primary" id="startGameBtn">START GAME</button>
+              </div>
+            </div>
+
+            <div class="arcade-controls">
+              <div class="arcade-hud">
+                <span>SCORE: <strong id="gameScore">0</strong></span>
+                <span>LIVES: <strong id="gameLives">3</strong></span>
+              </div>
+              <div class="touch-controls" aria-label="On-screen game controls">
+                <button type="button" class="dpad-btn" id="btnLeft" aria-label="Move left">&larr;</button>
+                <button type="button" class="dpad-btn" id="btnRight" aria-label="Move right">&rarr;</button>
+              </div>
+              <span class="kbd-hint">Use &larr; / &rarr; or A / D keys</span>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Experiments (CLI + BharatQR Sim) -->
+          <div class="lab-stack">
+            <!-- Experiment 1: Interactive Terminal -->
+            <div class="lab-card pixel-frame">
+              <div class="window-bar">
+                <span class="window-title">HARSHIT_SH // TERMINAL</span>
+                <span class="window-tag">INTERACTIVE</span>
+              </div>
+              <div class="terminal-body" id="terminalOutput" aria-live="polite">
+                <div class="term-line"><span class="term-prompt">harshit@dev:~$</span> welcome --portfolio</div>
+                <div class="term-line term-muted">Type <span class="accent-blue">help</span>, <span class="accent-blue">skills</span>, <span class="accent-blue">certs</span>, or <span class="accent-blue">contact</span> below.</div>
+              </div>
+              <form class="terminal-form" id="terminalForm">
+                <span class="term-prompt">harshit@dev:~$</span>
+                <input type="text" id="terminalInput" placeholder="type 'help'..." autocomplete="off" aria-label="Terminal command input" />
+                <button type="submit" class="pixel-btn pixel-btn-sm">RUN</button>
+              </form>
+            </div>
+
+            <!-- Experiment 2: Live Pixel QR Generator (Inspired by BharatQR) -->
+            <div class="lab-card pixel-frame">
+              <div class="window-bar">
+                <span class="window-title">BHARAT_QR // PIXEL MATRIX LAB</span>
+                <span class="window-tag">PROTOTYPE</span>
+              </div>
+              <div class="qr-lab-body">
+                <canvas id="qrCanvas" width="120" height="120" aria-label="Interactive pixel QR pattern"></canvas>
+                <div class="qr-lab-controls">
+                  <p class="qr-lab-desc">Type any citizen ID or UPI handle to generate a deterministic pixel matrix inspired by my <strong>BharatQR</strong> prototype.</p>
+                  <input type="text" id="qrSeedInput" value="harshit@bharatqr" maxlength="32" aria-label="QR seed text" />
+                  <div class="qr-quick-pills">
+                    <button type="button" class="mini-pill qr-preset" data-seed="harshit@bharatqr">ID: Harshit</button>
+                    <button type="button" class="mini-pill qr-preset" data-seed="health-rec#2026">Health Rec</button>
+                    <button type="button" class="mini-pill qr-preset" data-seed="iit-ropar-sprint">IIT Ropar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT, EXPERIENCE & SKILLS -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">03 // CHARACTER SHEET</p>
+            <h2 class="section-title">About, Experience &amp; Tech Stack</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left: Bio + Education -->
+          <div class="about-card pixel-frame">
+            <div class="about-avatar-row">
+              <canvas id="avatarMiniCanvas" width="72" height="72" aria-hidden="true"></canvas>
+              <div>
+                <h3 class="about-name">Harshit Choudhary</h3>
+                <p class="about-role">B.Tech in Computer Science Engineering</p>
+                <p class="about-edu">Indore Institute of Science and Technology &bull; 2024&ndash;2028 &bull; CGPA: 7.5</p>
+              </div>
+            </div>
+
+            <p class="about-bio">
+              I bridge clean engineering with expressive visual design. From architecting modular TypeScript
+              components with functional architecture at IIT Ropar&rsquo;s Vicharanashala to leading creative
+              design &amp; ops teams for E-Cell IIT Bombay&rsquo;s NEC 2025, I love building reliable software
+              that feels thoughtful and alive.
+            </p>
+
+            <div class="coursework-box">
+              <span class="box-label">CORE COURSEWORK</span>
+              <div class="chip-wrap">
+                <span class="chip">Data Structures &amp; Algorithms</span>
+                <span class="chip">OOP (Java)</span>
+                <span class="chip">Discrete Mathematics</span>
+                <span class="chip">DBMS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Experience Timeline -->
+          <div class="experience-card pixel-frame">
+            <h3 class="card-heading">Experience Log</h3>
+            <div class="timeline">
+              <article class="timeline-item">
+                <div class="timeline-badge badge-active">PRESENT</div>
+                <div class="timeline-head">
+                  <h4>Vicharanashala (Virtual Internship &ndash; IIT Ropar)</h4>
+                  <span class="timeline-date">March 2026 &ndash; Present</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li>Engineering scalable web components using TypeScript and JavaScript with modular design patterns.</li>
+                  <li>Applying Meta Programming and Functional Architecture principles, reducing code redundancy by <strong>25%</strong>.</li>
+                  <li>Optimizing client-side performance and debugging complex logic flows in virtual sprint cycles.</li>
+                </ul>
+              </article>
+
+              <article class="timeline-item">
+                <div class="timeline-badge">LEADERSHIP</div>
+                <div class="timeline-head">
+                  <h4>E-Cell, IIT Bombay &mdash; Visual Designer</h4>
+                  <span class="timeline-date">December 2025</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li>Founded and led a cross-functional team of designers and managers for NEC 2025 initiatives.</li>
+                  <li>Implemented structured project management frameworks ensuring <strong>100% milestone delivery</strong>.</li>
+                  <li>Directed recruitment and onboarding for technical and creative roles, optimizing team workflow.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skills Inventory -->
+        <div class="skills-grid">
+          <div class="skill-group pixel-frame">
+            <div class="skill-group-head">
+              <span class="skill-icon">{ }</span>
+              <h3>Programming Languages</h3>
+            </div>
+            <div class="skill-bars">
+              <div class="skill-tag-row">
+                <span class="skill-pill expert">Java (Expert)</span>
+                <span class="skill-pill">TypeScript</span>
+                <span class="skill-pill">JavaScript</span>
+                <span class="skill-pill">Python</span>
+                <span class="skill-pill">SQL</span>
+                <span class="skill-pill">HTML / CSS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-group pixel-frame">
+            <div class="skill-group-head">
+              <span class="skill-icon">&lt;/&gt;</span>
+              <h3>Frameworks &amp; Tech</h3>
+            </div>
+            <div class="skill-tag-row">
+              <span class="skill-pill">React</span>
+              <span class="skill-pill">Node.js</span>
+              <span class="skill-pill">Spring (Basics)</span>
+              <span class="skill-pill">JDBC</span>
+              <span class="skill-pill">Firebase</span>
+              <span class="skill-pill">REST APIs</span>
+            </div>
+          </div>
+
+          <div class="skill-group pixel-frame">
+            <div class="skill-group-head">
+              <span class="skill-icon">&#9881;</span>
+              <h3>Developer Tools</h3>
+            </div>
+            <div class="skill-tag-row">
+              <span class="skill-pill">Git</span>
+              <span class="skill-pill">GitHub</span>
+              <span class="skill-pill">IntelliJ IDEA</span>
+              <span class="skill-pill">VS Code</span>
+              <span class="skill-pill">Vercel</span>
+              <span class="skill-pill">Replit</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievements & Certifications Shelf -->
+        <div class="trophy-section" id="achievements">
+          <div class="trophy-grid">
+            <div class="trophy-panel pixel-frame">
+              <h3 class="card-heading">&#9733; Achievements</h3>
+              <ul class="trophy-list">
+                <li>
+                  <span class="trophy-medal">01</span>
+                  <div>
+                    <strong>Finalist &ndash; NEC 2025</strong>
+                    <span>E-Cell, IIT Bombay</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="trophy-medal">02</span>
+                  <div>
+                    <strong>Finalist &ndash; India Innovates Hackathon 2026</strong>
+                    <span>National Level Innovation Challenge</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="trophy-panel pixel-frame">
+              <h3 class="card-heading">&#10003; Certifications</h3>
+              <ul class="cert-list">
+                <li><span class="cert-dot"></span>Oracle AI Certification <em>(Oracle)</em></li>
+                <li><span class="cert-dot"></span>Amazon Developer Certification <em>(Amazon)</em></li>
+                <li><span class="cert-dot"></span>Deloitte Virtual Internship</li>
+                <li><span class="cert-dot"></span>Java Programming Course <em>(Udemy)</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & FOOTER -->
+    <section class="section section-contact" id="contact">
+      <div class="container">
+        <div class="contact-card pixel-frame">
+          <div class="contact-left">
+            <p class="section-kicker">04 // START A QUEST</p>
+            <h2 class="contact-title">Let&rsquo;s build something memorable.</h2>
+            <p class="contact-sub">
+              Available for software engineering internships, full-stack collaborations, and hackathon teams.
+            </p>
+            <div class="contact-actions">
+              <a href="mailto:harshit.choudhary0715@gmail.com" class="pixel-btn pixel-btn-primary">
+                Send Email &nearr;
+              </a>
+              <button type="button" class="pixel-btn pixel-btn-secondary" id="copyEmailBtn">
+                Copy Email Address
+              </button>
+            </div>
+            <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="contact-right">
+            <div class="contact-info-box">
+              <div class="info-row">
+                <span class="info-label">EMAIL</span>
+                <a href="mailto:harshit.choudhary0715@gmail.com">harshit.choudhary0715@gmail.com</a>
+              </div>
+              <div class="info-row">
+                <span class="info-label">PHONE</span>
+                <a href="tel:+916299708536">+91 6299708536</a>
+              </div>
+              <div class="info-row">
+                <span class="info-label">SOCIALS</span>
+                <div class="social-links">
+                  <a href="https://github.com/justnothing-h" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
+                  <a href="https://www.linkedin.com/in/harshit-choudhary-852498356" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
+                  <a href="https://leetcode.com/u/quantumcoder11/" target="_blank" rel="noopener noreferrer" class="social-pill">LeetCode</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Harshit Choudhary. Crafted in pure HTML, CSS &amp; JavaScript.</span>
+      <a href="#top" class="back-top">BACK TO ROOM &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="caseModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-window pixel-frame">
+      <div class="window-bar">
+        <span class="window-title" id="modalFile">PROJECT_SPEC.md</span>
+        <button type="button" class="window-close" id="modalClose" aria-label="Close modal">X</button>
+      </div>
+      <div class="modal-content">
+        <span class="tag tag-blue" id="modalTag">Full-Stack</span>
+        <h3 id="modalTitle">Project Title</h3>
+        <p class="modal-summary" id="modalSummary"></p>
+        <h4 class="modal-subhead">Key Engineering Highlights</h4>
+        <ul class="modal-bullets" id="modalBullets"></ul>
+        <h4 class="modal-subhead">Stack &amp; Tools</h4>
+        <div class="tech-list" id="modalStack"></div>
+        <div class="modal-footer" id="modalFooter"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
